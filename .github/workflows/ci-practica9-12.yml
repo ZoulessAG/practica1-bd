@@ -1,0 +1,52 @@
+name: CI Practices 9-12 PostgreSQL Verification
+
+on:
+  pull_request:
+    branches: [ main, practica9-12 ]
+  push:
+    branches: [ practica9-12 ]
+  workflow_dispatch:
+
+jobs:
+  verify-database-and-tests:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_DB: postgres
+          POSTGRES_USER: admin_lab
+          POSTGRES_PASSWORD: laboratorio_p912_ci_pass
+          TZ: America/Mexico_City
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U admin_lab -d postgres"
+          --health-interval=3s
+          --health-timeout=3s
+          --health-retries=15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client and Python 3
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client python3
+
+      - name: Run full idempotent rebuild, 27 domain queries, and Part 4 test suites
+        env:
+          REPO_ROOT: ${{ github.workspace }}
+          PGHOST: 127.0.0.1
+          PGPORT: "5432"
+          PGUSER: admin_lab
+          PGPASSWORD: laboratorio_p912_ci_pass
+          TARGET_DB: citas_medicas_p4
+          APP_PASS: app_ci_pass
+          CONSULTA_PASS: consulta_ci_pass
+          ADMIN_PASS: admin_ci_pass
+        run: |
+          chmod +x practica9-12/reconstruir.sh
+          python3 practica9-12/runner/runner.py

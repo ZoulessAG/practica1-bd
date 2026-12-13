@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: citasmed-p912-db
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-postgres}
+      POSTGRES_USER: ${POSTGRES_USER:-admin_lab}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-laboratorio_p912_test_pass}
+      TZ: America/Mexico_City
+    ports:
+      - "${POSTGRES_PORT:-5434}:5432"
+    volumes:
+      - pgdata_p912:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-admin_lab} -d postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  runner:
+    build:
+      context: .
+      dockerfile: runner/Dockerfile
+    container_name: citasmed-p912-runner
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGPORT: 5432
+      PGUSER: ${POSTGRES_USER:-admin_lab}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-laboratorio_p912_test_pass}
+      TARGET_DB: ${TARGET_DB:-citas_medicas_p4}
+      APP_PASS: ${APP_PASS:-app_p912_test_pass}
+      CONSULTA_PASS: ${CONSULTA_PASS:-consulta_p912_test_pass}
+      ADMIN_PASS: ${ADMIN_PASS:-admin_p912_test_pass}
+    volumes:
+      - ..:/repo:ro
+
+volumes:
+  pgdata_p912:
+    driver: local
