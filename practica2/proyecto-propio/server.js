@@ -8,10 +8,10 @@ const PORT = process.env.PORT || 3000;
 // Configuración de conexión a PostgreSQL
 // Por defecto se conecta a la base normalizada citas_medicas_p4 en el contenedor Docker
 const pool = new Pool({
-    user: process.env.DB_USER || 'admin_lab',
+    user: process.env.DB_USER || 'usr_app',
     host: process.env.DB_HOST || 'localhost',
     database: process.env.DB_NAME || 'citas_medicas_p4',
-    password: process.env.DB_PASSWORD || 'password123',
+    password: process.env.DB_PASSWORD || '',
     port: process.env.DB_PORT ? parseInt(process.env.DB_PORT, 10) : 5433,
     options: '-c timezone=America/Mexico_City',
 });

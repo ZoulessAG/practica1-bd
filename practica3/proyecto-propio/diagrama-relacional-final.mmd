@@ -1,0 +1,95 @@
+erDiagram
+    paciente ||--o{ paciente : "nss_titular (RESTRICT/CASCADE)"
+    paciente ||--o{ paciente_telefono : "nss (CASCADE)"
+    paciente ||--o{ orden_medica : "nss_paciente (RESTRICT)"
+    orden_medica ||--|| cita : "folio_orden (CASCADE)"
+    orden_medica ||--o{ orden_estudio : "folio_orden (CASCADE)"
+    estudio ||--o{ orden_estudio : "id_estudio (RESTRICT)"
+    estudio ||--o| prueba_sangre : "subtipo (CASCADE)"
+    estudio ||--o| prueba_orina : "subtipo (CASCADE)"
+    estudio ||--o| prueba_fecal : "subtipo (CASCADE)"
+    cita ||--o{ resultado : "id_cita (CASCADE)"
+    estudio ||--o{ resultado : "id_estudio (RESTRICT)"
+    orden_medica ||--o{ cita_historico_archivo : "folio_orden (RESTRICT)"
+
+    paciente {
+        dom_nss nss PK
+        varchar nombre
+        boolean estatus_vigencia
+        varchar unidad_medica_adscripcion
+        dom_nss nss_titular FK
+    }
+    paciente_telefono {
+        dom_nss nss PK,FK
+        dom_telefono telefono PK
+    }
+    orden_medica {
+        dom_folio_orden folio_orden PK
+        date fecha_cita_medico
+        varchar medico_emisor
+        dom_nss nss_paciente FK
+        varchar estatus_orden
+    }
+    cita {
+        serial id_cita PK
+        timestamptz fecha_hora_agendamiento
+        timestamptz fecha_hora_laboratorio
+        enum_estatus_asistencia estatus_asistencia
+        dom_folio_orden folio_orden FK,UK
+        int total_resultados_emitidos
+    }
+    estudio {
+        serial id_estudio PK
+        varchar nombre_estudio UK
+        text indicaciones_previas
+    }
+    orden_estudio {
+        dom_folio_orden folio_orden PK,FK
+        int id_estudio PK,FK
+    }
+    prueba_sangre {
+        int id_estudio PK,FK
+        varchar tipo_tubo
+        varchar color_tapon
+        int ayuno_horas
+    }
+    prueba_orina {
+        int id_estudio PK,FK
+        varchar tipo_frasco
+        varchar volumen_minimo
+    }
+    prueba_fecal {
+        int id_estudio PK,FK
+        varchar tipo_frasco
+        boolean requiere_medio_transporte
+    }
+    resultado {
+        serial id_resultado PK
+        varchar valor_obtenido
+        varchar unidad_medida
+        varchar rango_referencia
+        timestamptz fecha_hora_emision
+        text observaciones
+        int id_cita FK
+        int id_estudio FK
+    }
+    cita_historico_archivo {
+        int id_cita PK
+        dom_folio_orden folio_orden FK
+        enum_estatus_asistencia estatus_asistencia
+        int resultados_respaldados
+        timestamptz fecha_hora_archivado
+        varchar motivo_archivo
+    }
+    bitacora_auditoria_resultados {
+        bigserial id_evento PK
+        varchar tabla_afectada
+        varchar operacion
+        int id_resultado
+        int id_cita
+        text usuario_sesion
+        text rol_activo
+        jsonb valores_anteriores
+        jsonb valores_nuevos
+        timestamptz fecha_hora_evento
+    }

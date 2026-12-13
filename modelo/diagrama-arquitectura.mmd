@@ -1,0 +1,6 @@
+flowchart LR
+    U["Navegador Web (Cliente)"] -->|"HTTPS 443 (Estatico)"| GHP["GitHub Pages<br/>zoulessag.github.io/practica1-bd/"]
+    U -->|"HTTPS 443 (/api/* + index.html)"| NG["Tunel ngrok<br/>*.ngrok-free.dev -> :3000"]
+    NG -->|"HTTP :3000"| API["Backend Node.js + Express<br/>practica2/proyecto-propio/server.js<br/>Pool pg (usr_app, TZ America/Mexico_City)"]
+    API -->|"TCP localhost:5433 -> 5432"| DB[("Docker: postgres:15-alpine<br/>Base: citas_medicas_p4<br/>12 tablas, 3 vistas, triggers, SPs")]
+    DB --- VOL[("Volumen Docker<br/>entorno_pgdata")]
