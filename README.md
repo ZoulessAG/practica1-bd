@@ -63,7 +63,7 @@
 - [Práctica 4: Implementación DDL, Dominios y Permisos](./practica4/README.md)
 - [Práctica 5: Edición DML e Integridad Referencial](./practica5/README.md)
 - [Prácticas 6, 7 y 8: Normalización y Álgebra Relacional](./practica6-8/README.md)
-
+- [Prácticas 9, 10 y 11: Cálculo relacional y desarrollo de consultas empleando SQL](./practica9-12/README.md)
 ---
 
 ## Instrucciones para levantar el entorno
