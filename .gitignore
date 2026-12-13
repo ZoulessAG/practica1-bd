@@ -10,6 +10,10 @@ Thumbs.db
 # Logs
 *.log
 
+# Entorno y secretos locales
+.env
+*.env.local
+
 # Graphify
 graphify.exe
 graphify-out/
