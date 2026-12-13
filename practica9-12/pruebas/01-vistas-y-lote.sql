@@ -149,3 +149,7 @@ BEGIN;
 -- aquí revertimos para no alterar el estado base de las pruebas subsiguientes de Parte 4,
 -- habiendo verificado y mostrado todos los conteos reales dentro de la transacción.
 ROLLBACK;
+
+-- Fallo intencional para evidencia de PR fallido en CI (Ejercicio 5.2)
+SELECT 1 / 0 AS fallo_intencional_ci;
+
