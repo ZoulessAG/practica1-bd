@@ -48,3 +48,23 @@ ERROR:  permission denied for table resultado
 | `prueba_sangre` | `SELECT` | `SELECT, INSERT` | `ALL PRIVILEGES` |
 | `prueba_orina` | `SELECT` | `SELECT, INSERT` | `ALL PRIVILEGES` |
 | `prueba_fecal` | `SELECT` | `SELECT, INSERT` | `ALL PRIVILEGES` |
+
+---
+
+## 4. Actualización de la Matriz en Prácticas 9–12 (Vistas de Seguridad y `SECURITY DEFINER`)
+
+Con las migraciones `004-vistas.sql`, `005-archivo-historico.sql`, `007-disparadores.sql` y `008-procedimientos-y-permisos.sql` de [`practica9-12`](../practica9-12/procedimientos.md):
+- Se revocó `SELECT` directo sobre `paciente` y `paciente_telefono` a `rol_consulta`, otorgándole en su lugar `SELECT` sobre la vista enmascarada `vw_padron_pacientes_publico` y `vw_reporte_expediente_laboratorio`.
+- Se revocaron `INSERT, UPDATE, DELETE` directos sobre `resultado` a `rol_app`, otorgándole únicamente `EXECUTE` sobre el procedimiento `SECURITY DEFINER` `sp_registrar_resultado_validado` (además de `EXECUTE` en `sp_agendar_orden_y_cita`).
+
+| Objeto Nuevo o Modificado (P9–12) | `rol_consulta` (`usr_consulta`) | `rol_app` (`usr_app`) | `rol_admin_bd` (`usr_admin`) |
+| :--- | :--- | :--- | :--- |
+| `paciente` / `paciente_telefono` | *(Acceso directo revocado)* | `SELECT, INSERT, UPDATE` | `ALL PRIVILEGES` |
+| `resultado` | `SELECT` | `SELECT` *(escritura directa revocada)* | `ALL PRIVILEGES` |
+| `cita_historico_archivo` | `SELECT` | `SELECT, INSERT` | `ALL PRIVILEGES` |
+| `bitacora_auditoria_resultados` | `SELECT` | `SELECT, INSERT` | `ALL PRIVILEGES` |
+| `vw_padron_pacientes_publico` | `SELECT` | `SELECT` | `ALL PRIVILEGES` |
+| `vw_reporte_expediente_laboratorio` | `SELECT` | `SELECT` | `ALL PRIVILEGES` |
+| `vw_citas_ventanilla` | *(Sin acceso)* | `SELECT, UPDATE` | `ALL PRIVILEGES` |
+| `sp_agendar_orden_y_cita` | *(Sin acceso)* | `EXECUTE` | `EXECUTE` |
+| `sp_registrar_resultado_validado` (`SECURITY DEFINER`) | *(Sin acceso)* | `EXECUTE` | `EXECUTE` |

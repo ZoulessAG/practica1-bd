@@ -2032,11 +2032,20 @@
             if (spin) setTimeout(() => spin.classList.remove('fa-spin'), 400);
         }
 
+        // Parche global para evitar la pantalla HTML anti-bot de ngrok en llamadas /api/*
+        const _nativeFetch = window.fetch.bind(window);
+        window.fetch = (url, opts = {}) => {
+            if (typeof url === 'string' && url.startsWith('/api/')) {
+                opts.headers = { 'ngrok-skip-browser-warning': 'true', ...(opts.headers || {}) };
+            }
+            return _nativeFetch(url, opts);
+        };
+
         // 1. Estado y telemetría (Doble modo)
         async function fetchStatus() {
             try {
                 const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 1200);
+                const timeoutId = setTimeout(() => controller.abort(), 8000);
                 const res = await fetch('/api/status', { signal: controller.signal });
                 clearTimeout(timeoutId);
 

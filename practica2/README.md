@@ -44,7 +44,7 @@
 - [Requisitos Ampliados y Modelo EER (PDF)](./proyecto-propio/requisitos-ampliados.pdf)
 - [Diagrama Peter Chen (PNG)](./proyecto-propio/eer-chen.png)
 - [Diagrama Crow's Feet (PNG)](./proyecto-propio/eer-crows-feet.png)
-- [Landing Page en GitHub Pages](https://zoulessag.github.io/practica1-bd/practica2/proyecto-propio/landing/index.html)
+- [Landing Page en GitHub Pages](https://zoulessag.github.io/practica1-bd/)
 
 ### 5. Exposición
 - [Presentación de la Práctica (PDF)](./exposicion/presentacion.pdf)

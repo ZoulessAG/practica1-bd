@@ -13,6 +13,7 @@ const pool = new Pool({
     database: process.env.DB_NAME || 'citas_medicas_p4',
     password: process.env.DB_PASSWORD || 'password123',
     port: process.env.DB_PORT ? parseInt(process.env.DB_PORT, 10) : 5433,
+    options: '-c timezone=America/Mexico_City',
 });
 
 app.use(express.json());
@@ -24,9 +25,8 @@ app.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../../index.html'));
 });
 
-// ------------------------------------------------------------------------------
+
 // 1. ESTADO DEL SISTEMA Y TELEMETRÍA
-// ------------------------------------------------------------------------------
 app.get('/api/status', async (req, res) => {
     const start = Date.now();
     try {
