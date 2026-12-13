@@ -12,7 +12,7 @@
 
 ## 1. Consultas propias sobre *CitasMed*
 
-Las tres consultas responden preguntas que se hacen en la operación diaria del laboratorio y **no repiten** ninguna de las 27 consultas del equipo ni las de mis compañeros. Una es correlacionada con un agregado (`MAX`), otra agrupa y filtra con `HAVING`, y otra combina dos `EXISTS` correlacionados. Todos los resultados salen de ejecutarlas sobre la base poblada `citas_medicas_p4` (`220` pacientes, `220` órdenes médicas, `220` citas, `440` estudios prescritos y `220` resultados).
+Las tres consultas responden preguntas que se hacen en la operación diaria del laboratorio y **no repiten** ninguna de las consultas del equipo. Una es correlacionada con un agregado (`MAX`), otra agrupa y filtra con `HAVING`, y otra combina dos `EXISTS` correlacionados. Todos los resultados salen de ejecutarlas sobre la base poblada `citas_medicas_p4` (`220` pacientes, `220` órdenes médicas, `220` citas, `440` estudios prescritos y `220` resultados).
 
 | # | Tema | Técnica | Expresión formal | ¿Correlacionada? |
 | :-: | :--- | :--- | :--- | :-: |
