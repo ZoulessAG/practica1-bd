@@ -6,6 +6,6 @@ WORKDIR /app
 
 COPY . /app
 
-RUN chmod +x /app/runner/runner.sh
+RUN sed -i 's/\r$//' /app/runner/runner.sh && chmod +x /app/runner/runner.sh
 
 CMD ["/bin/bash", "/app/runner/runner.sh"]
