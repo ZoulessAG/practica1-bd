@@ -1,0 +1,29 @@
+flowchart TB
+    %% Modelo EER Final Actualizado — CitasMed (Correspondencia 100% con DDL de 12 tablas)
+    P["PACIENTE<br/><u>nss</u>, nombre, estatus_vigencia,<br/>unidad_medica_adscripcion, ((telefono))"]
+    P -->|"depende de (1:N)"| P
+
+    O["ORDEN_MEDICA<br/><u>folio_orden</u>, fecha_cita_medico,<br/>medico_emisor, estatus_orden"]
+    P -->|"presenta (1:N)"| O
+
+    C["CITA<br/><u>id_cita</u>, fecha_hora_agendamiento,<br/>fecha_hora_laboratorio, estatus_asistencia,<br/>(total_resultados_emitidos)"]
+    O -->|"genera (1:1)"| C
+
+    H["CITA_HISTORICO_ARCHIVO<br/><u>id_cita</u>, estatus_asistencia,<br/>resultados_respaldados, fecha_hora_archivado,<br/>motivo_archivo"]
+    O -->|"resguarda (1:N)"| H
+
+    E["ESTUDIO (Supertipo)<br/><u>id_estudio</u>, nombre_estudio,<br/>indicaciones_previas"]
+    O ---|"contiene (N:M)"| E
+
+    ESP{{"Especializacion (d, t)"}}
+    E --- ESP
+    ESP --> PS["PRUEBA_SANGRE<br/><u>id_estudio</u>, tipo_tubo,<br/>color_tapon, ayuno_horas"]
+    ESP --> PO["PRUEBA_ORINA<br/><u>id_estudio</u>, tipo_frasco,<br/>volumen_minimo"]
+    ESP --> PF["PRUEBA_FECAL<br/><u>id_estudio</u>, tipo_frasco,<br/>requiere_medio_transporte"]
+
+    R["RESULTADO<br/><u>id_resultado</u>, valor_obtenido,<br/>unidad_medida, rango_referencia,<br/>fecha_hora_emision, observaciones"]
+    C -->|"arroja (1:N)"| R
+    E -->|"reporta (1:N)"| R
+
+    AUD["BITACORA_AUDITORIA_RESULTADOS<br/><u>id_evento</u>, tabla_afectada, operacion,<br/>id_resultado, id_cita, usuario_sesion,<br/>rol_activo, valores_anteriores, valores_nuevos"]
+    R -.->|"audita (Trigger AFTER)"| AUD
